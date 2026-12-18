@@ -1,0 +1,8 @@
+{
+  "n_rows": 39669,
+  "negative_rate": 0.23406186190728276,
+  "avg_text_len": 69.23249892863446,
+  "pct_delayed_orders": 0.10872469686657088,
+  "negative_rate_if_delayed": 0.6684442383491769,
+  "negative_rate_if_on_time": 0.18107251951578232
+}

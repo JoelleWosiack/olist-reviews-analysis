@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análise de Avaliações Olist — NLP Clássico, ML Tabular e LLM</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; color: #1a202c; line-height: 1.6; }
+    h1, h2 { color: #2b6cb0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .kpi { background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; }
+    .kpi strong { display: block; font-size: 1.5rem; color: #2d3748; }
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
+    th, td { border: 1px solid #e2e8f0; padding: 0.6rem 0.75rem; text-align: left; }
+    th { background: #edf2f7; }
+    img { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 8px; margin: 1rem 0; }
+    footer { margin-top: 3rem; font-size: 0.9rem; color: #718096; border-top: 1px solid #e2e8f0; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Análise de Avaliações de E-commerce (Olist)</h1>
+  <p><strong>Pergunta de pesquisa:</strong> Em que medida o texto da avaliação do cliente e os dados logísticos (como atraso na entrega) permitem prever avaliações negativas, e quanto um LLM agrega na extração estruturada do motivo da reclamação em comparação a métodos clássicos?</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><span>Avaliações analisadas</span><strong>39,669</strong></div>
+    <div class="kpi"><span>Taxa de negativas (1–2★)</span><strong>23.4%</strong></div>
+    <div class="kpi"><span>Pedidos com atraso</span><strong>10.9%</strong></div>
+    <div class="kpi"><span>Negativas quando há atraso</span><strong>66.8%</strong></div>
+  </div>
+
+  <h2>1. Análise Exploratória</h2>
+  <img src="figures/eda_overview.png" alt="Distribuição das notas e impacto do atraso na entrega" />
+
+  <h2>2. Comparação de Modelos (Baseline vs. Tabular vs. NLP Clássico)</h2>
+  <table>
+    <thead>
+      <tr><th>Modelo</th><th>Macro-F1</th><th>Balanced Acc.</th><th>Precision (Neg)</th><th>Recall (Neg)</th><th>Tempo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Baseline (Classe Majoritária)</td><td>0.434</td><td>0.500</td><td>0.000</td><td>0.000</td><td>0.00s</td></tr>
+<tr><td>ML Tabular (Logística + Pedido)</td><td>0.717</td><td>0.692</td><td>0.708</td><td>0.438</td><td>0.93s</td></tr>
+<tr><td>NLP Clássico (TF-IDF + LogReg)</td><td>0.873</td><td>0.912</td><td>0.721</td><td>0.934</td><td>0.73s</td></tr>
+<tr><td>Combinado (TF-IDF + Tabular)</td><td>0.878</td><td>0.915</td><td>0.733</td><td>0.934</td><td>1.09s</td></tr>
+    </tbody>
+  </table>
+  <img src="figures/model_comparison.png" alt="Comparação de Macro-F1 e Matriz de Confusão" />
+
+  <h2>3. Extração Estruturada de Causa Raiz com LLM (qwen2.5:3b)</h2>
+  <p>Modo: <code>skipped_no_cache</code> | Amostra processada: <strong>0</strong> | Taxa de JSON válido: <strong>0.0%</strong> | Latência média: <strong>0.00s</strong> | Custo estimado: <strong>US$ 0.00</strong> (execução local).</p>
+  <ul><li>Execute com <code>RUN_LLM_LIVE=true</code> e Ollama ativo para popular as categorias.</li></ul>
+
+  <h2>4. Limitações, Vieses e Custos</h2>
+  <ul>
+    <li><strong>Viés de autosseleção:</strong> apenas pedidos com comentário escrito entram na análise textual; clientes muito insatisfeitos tendem a comentar mais.</li>
+    <li><strong>Limitação lexical:</strong> TF-IDF não captura ironia nem relações semânticas complexas.</li>
+    <li><strong>Custo e latência do LLM:</strong> mesmo local (custo financeiro zero), a latência por avaliação é ordens de grandeza maior que a do modelo TF-IDF, justificando o uso híbrido (classificação rápida clássica + LLM apenas nos casos negativos para diagnóstico).</li>
+  </ul>
+
+  <footer>
+    Projeto Integrador — Especialização em Inteligência Artificial Generativa (UFPR) | Dados: Olist (CC BY-NC-SA 4.0)
+  </footer>
+</body>
+</html>

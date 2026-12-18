@@ -1,0 +1,11 @@
+{
+  "mode": "skipped_no_cache",
+  "model": "qwen2.5:3b",
+  "n_processed": 0,
+  "parse_success_rate": 0.0,
+  "avg_latency_seconds": 0.0,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "estimated_cost_usd": 0.0,
+  "category_distribution": {}
+}
